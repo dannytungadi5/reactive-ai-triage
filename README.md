@@ -42,7 +42,7 @@ Full run on the current pair, 30 Nov 2026 (about 06:23 UTC). Each hash was check
 | Reject verdict (injection pre-filter) | 1 | `VerdictPosted` (REJECT) | [`0xafce1bb247...df266e`](https://base-sepolia.blockscout.com/tx/0xafce1bb247ec57396fadd56ac88890509d37d6f6ba69b8ac4694a16a92df266e) |
 | Callback refund | 1 | `RefundReleased` (Reactive callback) | [`0x589461d6b6...2d8a3e`](https://base-sepolia.blockscout.com/tx/0x589461d6b61f1af6b0a89224d16b3b89e245dee2ac8298dad4af907e112d8a3e) |
 
-From proof to settlement took about 90 seconds for each task, with no human step between the AI verdict and the settlement.
+From posting to settlement took about 17 seconds for each task by Base Sepolia block timestamps (task 0: 06:23:44 to 06:24:01 UTC, task 1: 06:23:46 to 06:24:02 UTC), with no human step between the AI verdict and the settlement.
 
 Earlier runs on the previous pair (escrow `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`) follow below as history.
 
