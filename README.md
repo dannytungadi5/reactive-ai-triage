@@ -7,6 +7,8 @@
 An escrow where the adjudicator is an AI, and its decision executes on-chain
 autonomously through Reactive Network. No human clicks "release".
 
+Escrow on Base Sepolia, Reactive contract on Lasna, they talk through Reactive callbacks.
+
 Built for the **Reactive Omni Buildathon**, track **Reactive Meets AI**.
 The AI is not a build tool here — it is a component of the running system:
 every case is filed on-chain, judged by an LLM, and settled by a
