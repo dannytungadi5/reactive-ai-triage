@@ -126,9 +126,13 @@ layer rather than competing with it.
 `agent/triage_agent.py` (stdlib-only Python): polls Lasna for `CaseFiled`,
 reads the task brief + proof from the origin chain, asks an LLM for
 APPROVE/REJECT + a one-line rationale, and posts the verdict as the oracle EOA.
-The judge model for Juryloop is Gemma 4 31B (`google/gemma-4-31b-it` through the
-`requesty` provider path). The provider is pluggable (`gemini`, `requesty`,
-`nvidia`); the per-run provider is not recorded in the repo logs.
+The provider is pluggable (`gemini`, `requesty`, `nvidia`): the default is
+`gemini` (`gemini-3-flash-preview`), and the `requesty` path runs Gemma 4 31B
+(`google/gemma-4-31b-it`). Verdicts before 30 Nov 2026 did not record which
+provider produced them, so the judge model for any individual past verdict is
+not provable from the repo alone; from 30 Nov 2026 the agent logs the provider
+and model on every verdict. The task-1 injection rejection never reached a
+model: it was caught by the deterministic pre-filter (layer 1 below).
 
 ## V1 deployment (legacy, still deployed, shown in the first demo video)
 
@@ -196,13 +200,15 @@ clearing the debt resumed delivery immediately.
 ## Run it
 
 ```bash
-# deploy (ORIGIN=base|sepolia)
-ORIGIN=base bash deploy.sh
+# deploy V2 (TaskEscrowV2 on Base Sepolia, TriageReactiveV2 on Lasna)
+bash deploy_v2.sh
 # start the AI agent
-source deployed.env && python3 agent/triage_agent.py
-# seed a demo task
+source deployed_v2.env && python3 agent/triage_agent.py
+# seed a demo task (V2: postTask takes a deadline)
 bash demo.sh
 ```
+
+deploy.sh targets the superseded V1 contracts. demo.sh now targets V2: `postTask(string,uint64)` with a deadline; the old V1 one-argument call does not work against TaskEscrowV2.
 
 No real funds anywhere: faucet ETH + faucet lREACT only.
 
@@ -223,7 +229,7 @@ What V2 adds, all run live:
 
 Raw logs: `capture/v2_agent_log.txt`, `capture/v2_events.txt`.
 
-Honest limits: the demo used one testnet wallet as poster, worker and oracle, 0.0001 testnet ETH per task. The AI oracle is a single trusted key (a design limit of this prototype). The reactive contract compares `block.timestamp` on Lasna with the origin chain deadline. The V1 addresses above remain deployed and are what the first demo video shows.
+Honest limits: the demo used one testnet wallet as poster, worker and oracle, 0.0001 testnet ETH per task. The AI oracle is a single trusted key (a design limit of this prototype). The reactive contract compares `block.timestamp` on Lasna with the origin chain deadline. `submitProof` can be called twice before a verdict; the second call replaces the worker. `postVerdict` does not check the task deadline: a late verdict and the cron reclaim race, and whichever lands first settles the task. The V1 addresses above remain deployed and are what the first demo video shows.
 
 ## Prompt-injection defense (agent/triage_agent.py)
 The worker's proof is untrusted text that an LLM reads, so it is treated as an attack surface. Four layers:
