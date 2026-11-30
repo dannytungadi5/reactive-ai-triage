@@ -16,7 +16,7 @@ reactive-network callback.
 
 **Landing page:** https://juryloop.pages.dev/
 
-**Demo video (1:26):** https://youtu.be/wjCjA7In4wg
+**Demo video (1:35):** https://youtu.be/O-TEmLTdwlQ
 
 ## Current deployment (V2, testnet only)
 
@@ -65,7 +65,7 @@ REACT debt (events during debt are not replayed). Debt was repaid with
 
 ## Demo video run (tasks 6 and 8)
 
-The terminal segments in the published demo video show tasks 6 and 8 on
+The terminal segments in the earlier demo video (replaced by the current one, which shows the 30 Nov run above) showed tasks 6 and 8 on
 TaskEscrowV2. Those segments are a narrated re-enactment: both tasks were
 posted and their proofs submitted on-chain (task 6 an honest summary, task 8
 a prompt-injection attempt), but the verdicts shown in the video were never
