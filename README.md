@@ -46,6 +46,17 @@ Full run on the current pair, 30 Nov 2026 (about 06:23 UTC). Each hash was check
 
 From posting to settlement took about 17 seconds for each task by Base Sepolia block timestamps (task 0: 06:23:44 to 06:24:01 UTC, task 1: 06:23:46 to 06:24:02 UTC), with no human step between the AI verdict and the settlement.
 
+### Lasna side of the same run (Reactscan)
+
+The reactive half of the same 30 Nov run on Reactive Lasna, emitted by TriageReactiveV2 (`0xB9eF45ee7E759B9628692e398a9309967F36D060`). Each hash was checked against Lasna on 30 Nov 2026 (UTC): status ok, the event is emitted by the reactive contract, and each settlement tx also carries the Reactive system contract's callback event for destination chain 84532 (Base Sepolia), which became the payout and refund transactions in the table above.
+
+| Step | Task | Event | Tx |
+|---|---|---|---|
+| File case | 0 | `CaseFiled` | [`0x951d1206b7...949b3b`](https://lasna.reactscan.net/tx/0x951d1206b7b6bffa7d35606c1f42c775db7e54b7cfba87d322088082e3949b3b) |
+| File case | 1 | `CaseFiled` | [`0xd2e5984220...faf5f9`](https://lasna.reactscan.net/tx/0xd2e59842202891c0ba36f8e68de450ccd3b413f7a694a5e4b7af547740faf5f9) |
+| Request settlement | 0 | `SettlementRequested` | [`0xa936a936f6...f1129d`](https://lasna.reactscan.net/tx/0xa936a936f69d5b6f57021e754d8184b73db14fa2f03f86aa3da69dc83cf1129d) |
+| Request settlement | 1 | `SettlementRequested` | [`0x9c0c13c67e...e8a86d`](https://lasna.reactscan.net/tx/0x9c0c13c67e36a327e016890403f002afd06f413503ba5fc4e2c23f5d6ae8a86d) |
+
 Earlier runs on the previous pair (escrow `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`) follow below as history.
 
 ## Earlier run on the previous pair (27 Nov 2026, builder-operated wallets)
