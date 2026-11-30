@@ -134,7 +134,7 @@ not provable from the repo alone; from 30 Nov 2026 the agent logs the provider
 and model on every verdict. The task-1 injection rejection never reached a
 model: it was caught by the deterministic pre-filter (layer 1 below).
 
-## V1 deployment (legacy, still deployed, shown in the first demo video)
+## V1 deployment (legacy, still deployed)
 
 | Piece | Network | Address |
 |---|---|---|
@@ -168,7 +168,7 @@ AI verdict: REJECT - "The worker failed to provide a summary or section referenc
 
 ## Live capture run (task #2, AI verdict on-chain)
 
-The video's live segment. The AI verdict is final and on-chain; the settlement
+An early V1 run, kept as evidence of the first loop. The AI verdict is final and on-chain; the settlement
 callback did not execute because the reactive contract had run out of lREACT
 when the verdict event was relayed (each loop costs ~0.024 lREACT). The contract
 was topped up afterwards (Lasna tx [0x3f17beab...c91c215d](https://lasna.reactscan.net/tx/0x3f17beab9e1b8ee2a490747a0a2ba651e3d2a4ede2ea6ae620abc61ca91c215d)).
@@ -229,7 +229,7 @@ What V2 adds, all run live:
 
 Raw logs: `capture/v2_agent_log.txt`, `capture/v2_events.txt`.
 
-Honest limits: the demo used one testnet wallet as poster, worker and oracle, 0.0001 testnet ETH per task. The AI oracle is a single trusted key (a design limit of this prototype). The reactive contract compares `block.timestamp` on Lasna with the origin chain deadline. `submitProof` can be called twice before a verdict; the second call replaces the worker. `postVerdict` does not check the task deadline: a late verdict and the cron reclaim race, and whichever lands first settles the task. The V1 addresses above remain deployed and are what the first demo video shows.
+Honest limits: the demo used one testnet wallet as poster, worker and oracle, 0.0001 testnet ETH per task. The AI oracle is a single trusted key (a design limit of this prototype). The reactive contract compares `block.timestamp` on Lasna with the origin chain deadline. `submitProof` can be called twice before a verdict; the second call replaces the worker. `postVerdict` does not check the task deadline: a late verdict and the cron reclaim race, and whichever lands first settles the task. The published demo video shows the V2 deployment.
 
 ## Prompt-injection defense (agent/triage_agent.py)
 The worker's proof is untrusted text that an LLM reads, so it is treated as an attack surface. Four layers:
