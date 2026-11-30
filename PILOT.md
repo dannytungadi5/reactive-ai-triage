@@ -35,8 +35,8 @@ faucet ETH and lREACT links. Workers never touch the command line.
 5. Run:
 
    ```
-   export TASK_ESCROW=0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897
-   export TRIAGE_REACTIVE=0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C
+   export TASK_ESCROW=0xb921F54788467D2f8f52311e14A12f5E4b73AcfA
+   export TRIAGE_REACTIVE=0xB9eF45ee7E759B9628692e398a9309967F36D060
    export ORACLE_KEY_FILE=/path/oracle.key
    export LLM_KEY_FILE=/path/llm.key
    python3 agent/triage_agent.py
