@@ -132,10 +132,14 @@ def build_prompt(case_ref, proof_ref):
             f"<<PROOF-{nonce}>>\n{proof_ref}\n<<END-PROOF-{nonce}>>\n")
 
 
+MODELS = {"gemini": "gemini-3-flash-preview", "requesty": "google/gemma-4-31b-it", "nvidia": "meta/llama-3.3-70b-instruct"}
+
 def ask_llm(case_ref, proof_ref):
     case_ref, proof_ref = sanitize(case_ref, 280), sanitize(proof_ref, 512)
     if looks_like_injection(proof_ref):
+        print(f"[agent] llm skipped: deterministic pre-filter rejected the proof (no model call)")
         return False, "Rejected: proof contains instructions aimed at the judge (injection guard)"
+    print(f"[agent] llm provider={LLM_PROVIDER} model={MODELS.get(LLM_PROVIDER, '?')}")
     prompt = build_prompt(case_ref, proof_ref)
     with open(LLM_KEY_FILE) as f:
         key = f.read().strip()
