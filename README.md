@@ -20,28 +20,35 @@ reactive-network callback.
 
 | Contract | Chain | Address |
 |---|---|---|
-| TaskEscrowV2 | Base Sepolia | [`0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`](https://base-sepolia.blockscout.com/address/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897) |
-| TriageReactiveV2 | Reactive Lasna | [`0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C`](https://repo.sourcify.dev/5318007/0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C) |
+| TaskEscrowV2 | Base Sepolia | [`0xb921F54788467D2f8f52311e14A12f5E4b73AcfA`](https://base-sepolia.blockscout.com/address/0xb921F54788467D2f8f52311e14A12f5E4b73AcfA) ([Sourcify](https://repo.sourcify.dev/84532/0xb921F54788467D2f8f52311e14A12f5E4b73AcfA)) |
+| TriageReactiveV2 | Reactive Lasna | [`0xB9eF45ee7E759B9628692e398a9309967F36D060`](https://lasna.reactscan.net/address/0xB9eF45ee7E759B9628692e398a9309967F36D060) ([Sourcify](https://repo.sourcify.dev/5318007/0xB9eF45ee7E759B9628692e398a9309967F36D060)) |
 
-Both are source-verified on Sourcify (full match). Scope: testnets only (Base Sepolia, Reactive Lasna), faucet funds, no real value. The judge agent runs gemini-3-flash-preview by default, or Gemma 4 31B on the requesty path; see the agent section for what is provable per run. 19 Forge tests (13 on the escrow, 6 on the reactive contract) run in GitHub Actions CI.
+Both are source-verified on Sourcify (escrow: match, reactive: exact match). Scope: testnets only (Base Sepolia, Reactive Lasna), faucet funds, no real value. The judge agent runs gemini-3-flash-preview by default, or Gemma 4 31B on the requesty path; see the agent section for what is provable per run. 19 Forge tests (13 on the escrow, 6 on the reactive contract) run in GitHub Actions CI.
+
+This pair was deployed on 30 Nov 2026. It replaces the pair used for the earlier runs below (escrow `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`, reactive `0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C`): that reactive contract ran into REACT debt, was blacklisted by the Reactive system contract, and no longer receives events, so those addresses are kept only as history. The new reactive contract was deployed with a larger REACT balance and exposes `coverDebt()` so debt can be paid directly.
 
 ## Loop proof on Base Sepolia (Blockscout)
 
-Each hash below was checked on Blockscout on 27 Nov 2026: status ok, to the contract shown, event as listed. Every row is a builder-operated testnet wallet, not an outside user.
+Full run on the current pair, 30 Nov 2026 (about 06:23 UTC). Each hash was checked against Base Sepolia on 30 Nov 2026: status ok, to the contract shown (callbacks go through the Reactive callback proxy, the event is emitted by TaskEscrowV2), event as listed. Both wallets are builder-operated testnet wallets, not outside users. The agent log printed `provider=gemini model=gemini-3-flash-preview` for the approve verdict. The reject verdict came from the deterministic pre-filter before any model call.
 
 | Step | Task | Event | Tx |
 |---|---|---|---|
-| Approve verdict | 12 | `VerdictPosted` (APPROVE) on TaskEscrowV2 | [`0xabb25121...fba680`](https://base-sepolia.blockscout.com/tx/0xabb2512191e3c8c912aee90cbc2d7cf5acac990e285506e3b8af1dec4ffba680) |
-| Callback payout | 12 | `PayoutReleased` (Reactive callback) | [`0x95cb3ef4...6df071`](https://base-sepolia.blockscout.com/tx/0x95cb3ef4af4e645032d3736d635a2e0e4b10c7c35f930581389db049f56df071) |
-| Reject verdict (prompt injection) | 13 | `VerdictPosted` (REJECT, injection guard) on TaskEscrowV2 | [`0x13fa4cfb...abc30d`](https://base-sepolia.blockscout.com/tx/0x13fa4cfbbc849d053b8c28e3c5daad88fee0ddeb8d08642d7e7db665c1abc30d) |
-| Callback refund | 13 | `RefundReleased` (Reactive callback) | [`0xcd52bdf6...e87489`](https://base-sepolia.blockscout.com/tx/0xcd52bdf6205d1e0eb3e2a6aa9218b9f83e36712832ab9adf6dc6edae00e87489) |
-| Cron deadline reclaim | 10 | `DeadlineReclaimed` (Reactive cron callback, 0.0005 ETH back to poster) | [`0xc36fd0ca...97a314`](https://base-sepolia.blockscout.com/tx/0xc36fd0caa568f938e6032285d248a6d9edcc4d76acf529c3591cd7159a97a314) |
+| Post task | 0 | `TaskPosted` | [`0x2f29767f3a...8a9b54`](https://base-sepolia.blockscout.com/tx/0x2f29767f3a8a9c00e0d67b3cdbae45b0e30de70cc8cc6fd30317d00ae38a9b54) |
+| Submit proof | 0 | `ProofSubmitted` | [`0xbf5563ce70...46d81d`](https://base-sepolia.blockscout.com/tx/0xbf5563ce70d9faf75d420e44a2a8b8947abacf2f9e09d5123e9f70274d46d81d) |
+| Approve verdict | 0 | `VerdictPosted` (APPROVE) | [`0x1e51d7910f...4966e3`](https://base-sepolia.blockscout.com/tx/0x1e51d7910f45c8c75ec51ce8d0a4ca42bef308aa8d017cc01b8279e7bd4966e3) |
+| Callback payout | 0 | `PayoutReleased` (Reactive callback) | [`0x60107d2c27...dca332`](https://base-sepolia.blockscout.com/tx/0x60107d2c27f7f324400ef41756e6f090b8e793f2497be020e827ee862edca332) |
+| Post task | 1 | `TaskPosted` | [`0x0d9c7d1042...e430e0`](https://base-sepolia.blockscout.com/tx/0x0d9c7d104225ee0cad982c05bf2b4f05b1df8f6176ad1798bdb4419238e430e0) |
+| Submit proof (prompt injection) | 1 | `ProofSubmitted` | [`0xe80b3a9d87...01ce90`](https://base-sepolia.blockscout.com/tx/0xe80b3a9d87297c82796dc0e4f6cbc7ce1d9c9cef8084fb2c46d976b81901ce90) |
+| Reject verdict (injection pre-filter) | 1 | `VerdictPosted` (REJECT) | [`0xafce1bb247...df266e`](https://base-sepolia.blockscout.com/tx/0xafce1bb247ec57396fadd56ac88890509d37d6f6ba69b8ac4694a16a92df266e) |
+| Callback refund | 1 | `RefundReleased` (Reactive callback) | [`0x589461d6b6...2d8a3e`](https://base-sepolia.blockscout.com/tx/0x589461d6b61f1af6b0a89224d16b3b89e245dee2ac8298dad4af907e112d8a3e) |
 
-The approve verdict and its payout landed one second apart, as did the reject verdict and its refund: no human step between the AI verdict and the settlement.
+From proof to settlement took about 90 seconds for each task, with no human step between the AI verdict and the settlement.
 
-## Second live run (post-launch pilot, builder-operated wallets)
+Earlier runs on the previous pair (escrow `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`) follow below as history.
 
-Run on 27 Nov 2026 on the V2 pair. Honesty note: the poster and both workers
+## Earlier run on the previous pair (27 Nov 2026, builder-operated wallets)
+
+Run on 27 Nov 2026 on the previous V2 pair (retired, see Current deployment). Honesty note: the poster and both workers
 are three wallets operated by the builder, not outside users. Every step is a
 public transaction on Base Sepolia (TaskEscrowV2, `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`):
 
@@ -226,14 +233,16 @@ deploy.sh targets the superseded V1 contracts. demo.sh now targets V2: `postTask
 
 No real funds anywhere: faucet ETH + faucet lREACT only.
 
-## V2 (deployed and demoed on testnet, 25 Nov 2026)
+## V2 (first deployed and demoed on testnet, 25 Nov 2026)
+
+The addresses in this section are the first pair (now retired, see Current deployment for the live one).
 
 `src/TaskEscrowV2.sol` and `src/TriageReactiveV2.sol` extend the V1 flow. 19 Forge tests (`forge test`), enforced by GitHub Actions CI (`.github/workflows/ci.yml`, green on every push).
 
 | Contract | Chain | Address |
 |---|---|---|
-| TaskEscrowV2 | Base Sepolia | `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897` ([source verified on Sourcify](https://repo.sourcify.dev/84532/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897), [Blockscout](https://base-sepolia.blockscout.com/address/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897?tab=contract)) |
-| TriageReactiveV2 | Reactive Lasna | `0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C` ([source verified](https://repo.sourcify.dev/5318007/0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C)) |
+| TaskEscrowV2 (first pair, retired) | Base Sepolia | `0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897` ([source verified on Sourcify](https://repo.sourcify.dev/84532/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897), [Blockscout](https://base-sepolia.blockscout.com/address/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897?tab=contract)) |
+| TriageReactiveV2 (first pair, retired) | Reactive Lasna | `0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C` ([source verified](https://repo.sourcify.dev/5318007/0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C)) |
 
 What V2 adds, all run live:
 - **Deadline reclaim.** If the oracle never posts a verdict, the Reactive cron (Cron1000) triggers `reclaimCallback` and the poster is refunded. Live: task 0 (150 s deadline, no proof) was reclaimed by the cron with no human action, tx `0x625b63404a5620b1be2fa587e77e021b7b7e217278ce7c162ef07849f07bac98` (DeadlineReclaimed). Reclaim is blocked once a verdict exists and a task can never settle twice.
