@@ -23,7 +23,7 @@ reactive-network callback.
 | TaskEscrowV2 | Base Sepolia | [`0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897`](https://base-sepolia.blockscout.com/address/0x753D14dA407EFb32B2D64A1bE21cb2e13aBFA897) |
 | TriageReactiveV2 | Reactive Lasna | [`0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C`](https://repo.sourcify.dev/5318007/0xD3405a61BD65AC628B9D89Af6e59eFA70A16bB2C) |
 
-Both are source-verified on Sourcify (full match). Scope: testnets only (Base Sepolia, Reactive Lasna), faucet funds, no real value. The AI judge is Gemma 4 31B. 19 Forge tests (13 on the escrow, 6 on the reactive contract) run in GitHub Actions CI.
+Both are source-verified on Sourcify (full match). Scope: testnets only (Base Sepolia, Reactive Lasna), faucet funds, no real value. The judge agent runs gemini-3-flash-preview by default, or Gemma 4 31B on the requesty path; see the agent section for what is provable per run. 19 Forge tests (13 on the escrow, 6 on the reactive contract) run in GitHub Actions CI.
 
 ## Loop proof on Base Sepolia (Blockscout)
 
@@ -56,7 +56,7 @@ REACT debt (events during debt are not replayed). Debt was repaid with
 
 ## Why this entry
 
-1. **The AI is inside the loop, not beside it.** A Gemma 4 31B agent is the
+1. **The AI is inside the loop, not beside it.** An LLM agent is the
    adjudicator of a live escrow: its verdict is a transaction, and money
    moves on it without any human in the path.
 2. **The full Reactive story in one flow.** Cross-chain event (Base Sepolia)
