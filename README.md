@@ -84,7 +84,7 @@ and settlement are tasks 1-2 (25 Nov) and tasks 12-13 (above).
    -> reactive contract (Lasna) -> off-chain AI verdict -> Reactive callback
    settles the escrow back on Base Sepolia. Two chains, three actors, zero
    clicks — and both outcomes proven (payout on approve, refund on reject).
-3. **It was actually run, and it shows.** Three complete loops on public
+3. **It was actually run, and it shows.** Several complete loops on public
    testnets with every tx hash below, including the failure mode nobody puts
    in a demo: a reactive contract in debt silently stops receiving events
    (task #2), diagnosed and fixed live via `depositTo` (task #4).
