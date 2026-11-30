@@ -49,6 +49,12 @@ contract TriageReactiveV2 is AbstractReactive {
         SYSTEM.subscribe(cronChainId_, CRON_SOURCE, CRON1000_TOPIC, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
     }
 
+    /// @notice Anyone can settle this contract's system debt from its own balance,
+    ///         which restarts event delivery after a blacklist.
+    function coverDebt() external {
+        _coverDebt();
+    }
+
     function openCount() external view returns (uint256) {
         return openIds.length;
     }
