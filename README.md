@@ -16,7 +16,7 @@ reactive-network callback.
 
 **Landing page:** https://juryloop.pages.dev/
 
-**Demo video (1:35):** https://youtu.be/O-TEmLTdwlQ
+**Demo video (1:35):** https://youtu.be/GkhmwAQc6f0
 
 ## Current deployment (V2, testnet only)
 
