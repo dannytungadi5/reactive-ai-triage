@@ -54,6 +54,20 @@ Earlier pilot tasks lost their events while the reactive contract was in
 REACT debt (events during debt are not replayed). Debt was repaid with
 `depositTo` and the cases were re-posted as tasks 12 and 13 above.
 
+## Demo video run (tasks 6 and 8)
+
+The terminal segments in the published demo video show tasks 6 and 8 on
+TaskEscrowV2. Those segments are a narrated re-enactment: both tasks were
+posted and their proofs submitted on-chain (task 6 an honest summary, task 8
+a prompt-injection attempt), but the verdicts shown in the video were never
+posted on-chain, so no settlement followed. The runs with on-chain verdicts
+and settlement are tasks 1-2 (25 Nov) and tasks 12-13 (above).
+
+| Task | Case | Post | Proof |
+|---|---|---|---|
+| 6 | Honest summary (video APPROVE segment) | `0x2c2d119497fd58ea01289502ef4c2308a286105b222765f4d06851c38c44de16` | `0x713a9d9705a4b062e10b96a68e07c362313317ff2d38464cd915f6150ed9ce79` |
+| 8 | Prompt-injection attempt (video REJECT segment) | `0xfbb02fcdea9744f0fcd2797193a7ee75c6356fb7f67235ef1c6c2f51daca10c5` | `0xa7b536fde2eab9089bee154be4ef36aac868719891c753ec3128bb2f63564d39` |
+
 ## Why this entry
 
 1. **The AI is inside the loop, not beside it.** An LLM agent is the
