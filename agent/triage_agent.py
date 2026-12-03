@@ -11,9 +11,9 @@ Stdlib only. Environment:
   LASNA_RPC           e.g. https://lasna-rpc.rnk.dev/
   TASK_ESCROW         TaskEscrow address on origin chain
   TRIAGE_REACTIVE     TriageReactive address on Lasna
-  ORACLE_KEY_FILE     file containing the oracle/deployer private key (from vault)
+  ORACLE_KEY_FILE     file containing the oracle/deployer private key (path to a local file, never committed)
   LLM_PROVIDER        gemini | requesty | nvidia
-  LLM_KEY_FILE        file containing the LLM API key (from vault)
+  LLM_KEY_FILE        file containing the LLM API key (path to a local file, never committed)
   STATE_FILE          processed-task tracker (default ./processed.json)
   CAST                path to cast binary (default: cast)
 """

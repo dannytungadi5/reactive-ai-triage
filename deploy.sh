@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Deploy AI Signal Triage: TaskEscrow (origin) then TriageReactive (Lasna).
 # Usage: ORIGIN=base|sepolia bash deploy.sh
-# Requires: KEYFILE (deployer private key file, from vault write-file)
+# Requires: KEYFILE (path to the deployer private key file)
 set -euo pipefail
 export PATH="$HOME/.foundry/bin:$PATH"
 
 ORIGIN="${ORIGIN:-base}"
-KEYFILE="${KEYFILE:-/home/sandbox/.vault/reactive-buildathon-deployer-wallet-testnet-only-08eef9/password}"
+KEYFILE="${KEYFILE:?set KEYFILE to the deployer key file path}"
 KEY="$(cat "$KEYFILE")"
 
 if [ "$ORIGIN" = "base" ]; then

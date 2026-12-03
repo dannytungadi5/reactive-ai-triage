@@ -2,7 +2,7 @@
 # Deploy V2 (TaskEscrowV2 on Base Sepolia, TriageReactiveV2 on Reactive Lasna). Deployer already funded.
 set -euo pipefail
 export PATH="$HOME/.foundry/bin:$PATH"
-KEYFILE="${KEYFILE:-/home/sandbox/.vault/reactive-buildathon-deployer-wallet-testnet-only-08eef9/password}"
+KEYFILE="${KEYFILE:?set KEYFILE to the deployer key file path}"
 KEY="$(cat "$KEYFILE")"
 ORIGIN_RPC="${ORIGIN_RPC:-https://sepolia.base.org}"
 LASNA_RPC="https://lasna-rpc.rnk.dev/"

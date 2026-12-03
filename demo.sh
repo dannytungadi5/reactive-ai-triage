@@ -4,7 +4,7 @@
 set -euo pipefail
 export PATH="$HOME/.foundry/bin:$PATH"
 source deployed_v2.env
-KEY="$(cat "${KEYFILE:-/home/sandbox/.vault/reactive-buildathon-deployer-wallet-testnet-only-08eef9/password}")"
+KEY="$(cat "${KEYFILE:?set KEYFILE to the deployer key file path}")"
 
 CASE_REF="${1:-Translate the project tagline into Indonesian}"
 PROOF_REF="${2:-Translation: 'Sinyal AI, dieksekusi on-chain' - posted at ipfs://demo-proof}"
